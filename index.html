@@ -460,6 +460,61 @@ body.st [data-nav="ai"],body.st [data-nav="quiz"],body.st li:has(>button[data-na
 .rya{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:10px 0}.rya summary{cursor:pointer}.ryai{margin:8px 0}.ryai p{margin:2px 0;line-height:1.7}.ryT{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}.ryT td,.ryT th{border-bottom:1px solid var(--line);padding:6px;vertical-align:top;text-align:left}.ryT td:first-child{white-space:nowrap}.bdg{font-size:11px;padding:1px 6px;border-radius:4px;background:#2e5e8c;color:#fff;white-space:nowrap}.bdg.ai{background:#888}
 /* 軽量化：画面外の重い部分は表示されるまで描画を後回しにする */
 .lmain>.anc,.lmain>ul.list,.lmain>.hsb,.lmain>.nzb,.lmain>details,.rs .rss,.thT tr,.list li{content-visibility:auto;contain-intrinsic-size:auto 120px}
+/* 解説画面（12/21 作り直し）*/
+.card.qc>.fb.fx{background:#f5f3ee;border-left:0;border-radius:0 0 10px 10px;padding:14px 16px 18px;margin-top:0}
+.fxtabs{display:flex;gap:2px;border-bottom:1px solid #e0dbd0;margin:0 0 14px;position:relative}
+.fxtabs button{flex:none;background:none;border:0;padding:10px 16px 9px;font:inherit;font-size:15px;font-weight:700;color:#8a8478;border-bottom:3px solid transparent;margin-bottom:-1px;cursor:pointer;min-height:44px}
+.fxtabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--ai)}
+.fxc{background:#fff;border:1px solid #e6e2d9;border-radius:10px;padding:13px 18px 15px;margin:0 0 12px;min-width:0}
+.fxc>h4{margin:0 0 8px;font-size:14px;font-weight:800;color:var(--ai);display:flex;align-items:baseline;gap:10px;letter-spacing:.02em}
+.fxc>h4 small{margin-left:auto;font-weight:400;color:#a09a8d;font-size:11.5px;letter-spacing:0;text-align:right}
+.fxc p{font-size:16px;line-height:1.9;margin:6px 0 0}
+.fxc .fxs{font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;font-size:18px;font-weight:500;line-height:2;margin:0}
+.fxc.ans{border-left:4px solid #13854b}
+.fxc.ans>h4{color:#13854b}
+mark.fxfix{background:#dff1e6;color:#0f6b3b;font-weight:800;padding:1px 3px;border-radius:3px;box-shadow:inset 0 -2px 0 #13854b}
+.fxn{font-size:13px;color:#8a8478;margin-top:4px}
+.fxt{margin-top:10px;padding-top:10px;border-top:1px dashed #e6e2d9;font-size:14.5px;line-height:1.8;color:#444}
+.fxt b{color:#6b3fa0}
+.fxtl{display:inline-block;font-size:11.5px;font-weight:700;color:#6b3fa0;border:1px solid #cdb8e6;border-radius:3px;padding:0 6px;margin-right:6px}
+.fxt details{margin-top:2px}.fxt summary{cursor:pointer;color:#8a8478;font-size:13px}
+.fxk{font-weight:700}
+.fxl{display:inline-block;font-size:12px;font-weight:700;color:var(--ai);background:#eef2f8;border-radius:3px;padding:0 7px;margin-right:6px;vertical-align:1px}
+.fxm{color:#555}
+.fxc .nzl{margin:0;padding-left:1.4em}.fxc .nzl li{font-size:16px;line-height:1.9;margin:4px 0}
+.fxul{margin:0;padding-left:1.2em}.fxul li{font-size:15.5px;line-height:1.85;margin:3px 0}
+.fxc.kon .kdg{background:#fcfbf8;border:1px solid #ece7dc;border-left:3px solid #c8502a;margin:6px 0}
+.fxc.brd .bdb{border:0;padding:0;margin:0;background:none}
+.fxc.brd .bdh{display:none}
+.fxg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 12px;align-items:start}
+.fxg>div:empty{display:none}
+.fxg:has(>div:empty){grid-template-columns:1fr}
+.fxfoot{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.fxfoot .unsure{flex:1;margin:0;background:#fff}
+.fxcause{display:flex;align-items:center;gap:8px;font-size:14px;color:#555;font-weight:700}
+.fxcause select{font-size:15px;min-height:40px}
+.fx [data-fbp=more] .pnl{background:#fff;border:1px solid #e6e2d9;border-radius:10px;padding:12px 16px;margin:0}
+.fx [data-fbp=ask] .wqbox{background:#fff;border-radius:10px;margin-top:0;padding:14px 16px}
+@media (max-width:999px){.fxg{grid-template-columns:1fr}}
+@media (min-width:1000px){
+ .card.qc.done>.qcol{padding:10px 22px 10px;max-height:40vh}
+ .card.qc.done .qh{margin-bottom:0}
+ .card.qc.done .spbox{margin:0}
+ .card.qc.done .spbox .chips2{float:right;margin-top:2px}
+ .card.qc.done .spbox .term{font-size:19px;margin-top:2px}
+ .card.qc.done .stmt{font-size:17px;line-height:1.95;margin:4px 0 8px}
+ .card.qc.done .spbox .verdict{flex-direction:row;align-items:baseline;gap:12px;padding:7px 12px;margin-bottom:4px}
+ .card.qc.done .spbox .fix{margin:2px 0 0}
+ .card.qc.done>.fb.fx{padding:14px 22px 22px}
+ .rqc.done .rqR{background:#f5f3ee;border-radius:10px;padding:14px 16px}
+}
+.rqc.done .rqR .rqbox{background:#fff;border:1px solid #e6e2d9;border-radius:10px;padding:13px 18px 15px;margin:0 0 12px;line-height:1.9;font-size:16px}
+.rqc.done .rqR .rqbox:first-child{border-left:4px solid #13854b}
+.rqc.done .rqR .ryh{margin-bottom:4px}
+.rqc.done .rqR .ryl{background:none;color:var(--ai);font-size:14px;font-weight:800;padding:0}
+.rqc.done .rqR .rqbox:first-child .ryl{color:#13854b}
+.rqc.done .rqR .rqmore{background:#fff;border:1px solid #e6e2d9;border-radius:10px;padding:12px 16px}
+.rqc.done .rqv{padding:7px 12px;margin:6px 0}
 </style>
 </head>
 <body>
@@ -1413,7 +1468,7 @@ function spotSent(c){const dn=c.state==='done'||c.ph==='part',pk=c.ph==='pick';
  const one=i=>{const x=c.seg[i];const cls=['s'];if(dn&&i===c.wrong)cls.push('wrong');if(dn&&i===c.pick)cls.push('picked');if(x.fixed)cls.push('fx');const t=esc(x.v)+(x.g?`<span class="sgg">${esc(x.g)}</span>`:'');return pk?`<button class="${cls.join(' ')}" data-sp="${i}">${t}</button>`:`<span class="${cls.join(' ')}">${t}</span>`};
  if(c.sg)return `<div class="stmt${pk?' picking':''}" id="spst">${c.txt.map(t=>typeof t==='number'?one(t):esc(t)).join('')}</div>`;
  return `<div class="stmt${pk?' picking':''}" id="spst">${c.seg.map((x,i)=>{const cls=['s'];if(dn&&i===c.wrong)cls.push('wrong');if(dn&&i===c.pick)cls.push('picked');const t=esc(x.v);return (pk?`<button class="${cls.join(' ')}" data-sp="${i}">${t}</button>`:`<span class="${cls.join(' ')}">${t}</span>`)+`<span class="sj">${spotGlue(c,i)}</span>`}).join('')}</div>`}
-function spotVerdict(c){const tb=c.trap&&(c.state==='done'||c.ph==='part')?trapHtml(c.trap):'';const r=c.ph==='part'?'part':c.ok?'ok':'ng';const msg=r==='part'?'×は正解。誤りの場所が違います':c.ok?(c.alt?'正解（別解）':'正解'):'不正解';
+function spotVerdict(c){const tb=c.trap&&c.state!=='done'&&c.ph==='part'?trapHtml(c.trap):'';const r=c.ph==='part'?'part':c.ok?'ok':'ng';const msg=r==='part'?'×は正解。誤りの場所が違います':c.ok?(c.alt?'正解（別解）':'正解'):'不正解';
  return `<div class="verdict ${r}">${msg}<small>${c.wrong>=0?'この文は誤り（×）':'この文は正しい（○）'}</small></div>${c.wrong>=0?`<div class="fix">下線部 → 正しくは <b>${esc(c.seg[c.wrong].r)}</b>${tb}${c.seg[c.wrong].k==='事項'&&c.swapG?`<div class="mute" style="font-size:13px">「${esc(c.swapG.x)}」は ${esc(full(ancOf(c.swapG)))} のとき（第${c.swapG.l}講）</div>`:''}</div>`:''}`}
 function spotHtml(c){const f=c.f,hide=c.state==='ask'&&mixOn();const nh=(KQ.by[f.id]||[]).length;const dn=c.state==='done';
  const tags=`<div class="chips2">${nh?`<span class="chip hot">過去問 ${nh}回</span>`:''}${box(c.id)>0&&!dn?'<span class="chip">復習</span>':''}${c.aiv?`<span class="chip ai" title="${esc(c.aiv)}">あなた向けAI問題</span>`:''}</div>`;
@@ -1424,6 +1479,25 @@ function spotHtml(c){const f=c.f,hide=c.state==='ask'&&mixOn();const nh=(KQ.by[f
  else act=spotVerdict(c);
  return `<div class="spbox">${tags}<div class="term">${esc(mask(f.x))}</div>${spotSent(c)}${act}</div>`}
 let SPBD=null;function spotFb(c){SPBD=c.f?c.f.id+'@'+Date.now():null;const hk=c.f?hsK(c.f.id):null;return `${boardHtml(c.f)}${kdHtml(c.f)}${hk?`<div class="hsb mini"><div class="hsc"><span class="hsl">本質</span>${gl(hk.c)}</div><div class="hsu" style="margin-top:4px"><span class="fsl">こう解く</span>${gl(hk.u)}</div></div>`:''}${c.f?nzHtml(nzK(c.f.id),'fold'):''}<div class="mute" style="font-size:13px">正しい文：${spotPlain(c)}</div>${c.sg?'<div class="mute" style="font-size:12px;margin-top:2px">文は板書の語句ごとに書いたオリジナル（AI作成）。誤りは時期・人物だけでなく、内容・目的・結果・場所・相手にも入ります。</div>':''}`}
+let fxTab={id:null,k:'kai'};
+function fxSec(t,sub,body,cls){return body?`<section class="fxc${cls?' '+cls:''}"><h4><span>${t}</span>${sub?`<small>${sub}</small>`:''}</h4>${body}</section>`:''}
+function spotFx(c){const f=c.f;SPBD=null;const tab=fxTab.id===c.id?fxTab.k:'kai';
+ const hk=f?hsK(f.id):null,nz=f?nzK(f.id):null,T=c.trap&&TRAPS[c.trap];
+ const A=f?ancOf(f):null,rk=A&&A.facts&&A.facts[0]?A.facts[0].id:null;const kq=[];if(f){if(rk&&KD.q[rk])kq.push(KD.q[rk]);if(f.id!==rk&&KD.q[f.id])kq.push(KD.q[f.id])}const kg=f?(KDBY[f.id]||[]):[];const mine=kg.length?kdMine():null;
+ const sw=c.wrong>=0&&c.seg[c.wrong].k==='事項'&&c.swapG?`<div class="fxn">「${esc(c.swapG.x)}」は ${esc(full(ancOf(c.swapG)))} のとき（第${c.swapG.l}講）</div>`:'';
+ const tr=T?`<div class="fxt"><span class="fxtl">ひっかけの型</span><b>${esc(T.n)}</b>　${esc(T.d)}<details><summary>共テ過去問の例</summary><div>「${esc(T.ex[0][0])}」→ ${esc(T.ex[0][2])}（${esc(T.ex[0][1])}・言い換え）</div><div class="fxn">板書にかかわる誤文52文中${T.c}文がこの型（AIによる分類）</div></details></div>`:'';
+ const ans=fxSec(c.wrong>=0?'正しい文':'この文は正しい',c.sg?'オリジナル問題（AI作成）':'',`<p class="fxs">${spotPlain(c,1)}</p>${sw}${tr}`,'ans');
+ const why=nz?fxSec('なぜそうなった？','AI補足（史実にもとづく背景）',`<ol class="nzl">${nz.map(x=>`<li>${nzLine(x)}</li>`).join('')}</ol>`):'';
+ const hon=hk?fxSec('本質・こう解く','AI整理（テキストに基づく）',`<p class="fxk">${gl(hk.c)}</p>${hk.u?`<p><span class="fxl">こう解く</span>${gl(hk.u)}</p>`:''}${hk.m?`<p class="fxm"><span class="fxl">最小限おぼえる</span>${gl(hk.m)}</p>`:''}`):'';
+ const nyu=kq.length?fxSec('入試ではここ',esc(kq.map(q=>q.s).join('・')),`<ul class="fxul">${kq.flatMap(q=>q.p).map(p=>`<li>${gl(p)}</li>`).join('')}</ul>`):'';
+ const kon=kg.length?fxSec('混同注意','過去問とあなたの間違いからAI整理',kg.map((g,i)=>kdGroup(g,f,i===0,mine)).join(''),'kon'):'';
+ const brd=f?fxSec('板書','ノートどおり・<mark class="nbh">黄色</mark>＝この問題',boardHtml(f),'brd'):'';
+ const foot=`<div class="fxfoot">${c.ok?`<button class="unsure" data-act="unsure" aria-pressed="${!!c.unsure}">${c.unsure?'怪しいに入れました（明日もう一度）・取り消す':'正解したけど怪しい → 復習に回す'}</button>`:''}${c.note?`<label class="fxcause">間違えた原因 ${causeSel(c.note)}</label>`:''}</div>`;
+ const tabs=[['kai','解説'],['more','流れ・時代・過去問'],['ask','わからない言葉を聞く']];
+ return `<div class="fxtabs" role="tablist">${tabs.map(([k,v])=>`<button role="tab" data-fbt="${k}" data-fbid="${esc(c.id)}" aria-selected="${tab===k}">${v}</button>`).join('')}</div>
+ <div data-fbp="kai" ${tab==='kai'?'':'hidden'}>${ans}<div class="fxg"><div>${why}</div><div>${hon}${nyu}</div></div>${kon}${brd}${foot}</div>
+ <div data-fbp="more" ${tab==='more'?'':'hidden'}>${f?four(f,null,1):''}</div>
+ <div data-fbp="ask" ${tab==='ask'?'':'hidden'}>${f?wqHtml(c):''}${f?'<button class="ask" data-act="askcard">この問題をAIに質問</button>':''}</div>`}
 // ---- 共通テストのひっかけの型（過去問14回分の、板書にかかわる誤文52文をAIが分類）----
 const TRAPS={jiki:{n:'時期ずらし',c:14,d:'出来事は本当だが、時期（世紀・前後関係・将軍や内閣の時代）がずれている',ex:[['10世紀前半、幼少の天皇のもとで藤原良房が摂政になった','2021追','良房は9世紀中ごろ'],['1972年に日中平和友好条約が結ばれた','2024本','1978年・福田赳夫内閣']]},
  jin:{n:'人物・内閣のすり替え',c:15,d:'出来事は本当だが、行った人物・内閣が別人',ex:[['御成敗式目は北条義時が制定した','2022追','北条泰時'],['田沼意次は株仲間を解散させた','2025新本','水野忠邦']]},
@@ -1485,7 +1559,7 @@ async function aiRegen(f){if(!f||aiRegenBusy[f.id])return;const s=await getSampl
   if(out.length){S.aisg=S.aisg||{};S.aisg[f.id]=(S.aisg[f.id]||[]).concat(out).slice(-3);const ks=Object.keys(S.aisg);if(ks.length>200)delete S.aisg[ks[0]];save()}
  }catch(e){}finally{delete aiRegenBusy[f.id]}}
 
-function spotPlain(c){if(c.sg)return c.txt.map(t=>typeof t==='number'?esc(c.seg[t].r+(c.seg[t].g||'')):esc(t)).join('');const g={時期:(x,nx)=>nx&&nx.k!=='事項'?'、':'のころ、',実権者:()=>'が実権を握っていたとき、',人物:()=>'のとき、'};return c.seg.map((x,i)=>i===c.seg.length-1?esc(c.f.x)+'。':esc(x.r)+g[x.k](x,c.seg[i+1])).join('')}
+function spotPlain(c,hl){const H=(i,t)=>hl&&i===c.wrong?`<mark class="fxfix">${t}</mark>`:t;if(c.sg)return c.txt.map(t=>typeof t==='number'?H(t,esc(c.seg[t].r))+esc(c.seg[t].g||''):esc(t)).join('');const g={時期:(x,nx)=>nx&&nx.k!=='事項'?'、':'のころ、',実権者:()=>'が実権を握っていたとき、',人物:()=>'のとき、'};return c.seg.map((x,i)=>i===c.seg.length-1?H(i,esc(c.f.x))+'。':H(i,esc(x.r))+g[x.k](x,c.seg[i+1])).join('')}
 function spotQ(id,f){const A=ancOf(f);if(GRP.has(A.r))return null;const w=pwOf(f);const per=w?w.p:(A.r||'');const seg=[];if(A.t)seg.push({k:'時期',v:A.t});const perIn=per&&per.split(/[・（）()、→ ]/).some(t=>t.length>=2&&f.x.includes(t.replace(/天皇|上皇|（.*$/g,'')||'@@'));if(per&&!perIn)seg.push({k:w?'実権者':'人物',v:per});if(!seg.length)return null;seg.push({k:'事項',v:mask(f.x)});
  const cand=[];if(A.t){const to=whenOpts(f);if(to){const alt=to.opts.filter((_,i)=>i!==to.ci);cand.push({k:A.t?0:-1,v:shuf(alt)[0]})}}
  if(per&&!perIn){const pi=seg.findIndex(x=>x.k!=='時期'&&x.k!=='事項');let alt=null;if(w){const po=pwOpts(f);if(po)alt=shuf(po.opts.filter((_,i)=>i!==po.ci))[0]}if(!alt&&!w){const wo=whoOpts(f);if(wo)alt=shuf(wo.opts.filter((_,i)=>i!==wo.ci))[0]}if(alt)cand.push({k:pi,v:alt})}
@@ -1586,9 +1660,10 @@ function flow(f){const p=prevF(f),n=nextF(f),c=causalOf[f.id];
  <div class="fn me">${c?`<span class="ca">${esc(c.a)}</span><span class="cb">→ ${esc(c.b)}</span>`:esc(f.x)}${f.m?`<div class="fm">板書メモ：${esc(f.m)}</div>`:''}</div>
  <div class="fa">↓</div>${n?`<div class="fn nx"><small>次</small>${esc(n.x)}${stepInfo([n.id])}</div>`:'<div class="fn nx"><small>講のおわり</small></div>'}</div>${flowChains(f)?`<h3 style="margin-top:14px">この語句が入っている因果の流れ</h3>${flowChains(f)}`:''}`}
 const TABS=[['naka','中身'],['flow','流れ'],['era','時代'],['kako','過去問']];
-function four(f,def){const t=def||S.cfg.tab||'naka';
- return `<div class="pnl">${head(f)}${imaHtml(f.id)}<div class="tabs" role="tablist">${TABS.map(([k,v])=>`<button role="tab" data-tab="${k}" aria-selected="${t===k}">${v}</button>`).join('')}</div>
- <div class="pane" data-pane="naka" ${t==='naka'?'':'hidden'}>${SPBD&&SPBD.split('@')[0]===f.id&&Date.now()-+SPBD.split('@')[1]<1500?(SPBD=null,''):boardHtml(f)+kdHtml(f)}${nzHtml(nzK(f.id))}${hsHtml(hsK(f.id))}${exHtml(f.id)}${trHtml(trK(f.id),false)}</div><div class="pane" data-pane="flow" ${t==='flow'?'':'hidden'}>${flow(f)}</div><div class="pane" data-pane="era" ${t==='era'?'':'hidden'}>${(()=>{const tp=tripOf(f);return tp?tripCard(tp):''})()}${eraBox(f)}</div><div class="pane" data-pane="kako" ${t==='kako'?'':'hidden'}>${kakoHtml(f)}</div></div>`}
+function four(f,def,nn){let t=def||S.cfg.tab||'naka';if(nn&&t==='naka')t='flow';
+ return `<div class="pnl">${head(f)}${imaHtml(f.id)}<div class="tabs" role="tablist">${TABS.filter(x=>!nn||x[0]!=='naka').map(([k,v])=>`<button role="tab" data-tab="${k}" aria-selected="${t===k}">${v}</button>`).join('')}</div>
+ ${nn?'':`<div class="pane" data-pane="naka" ${t==='naka'?'':'hidden'}>${SPBD&&SPBD.split('@')[0]===f.id&&Date.now()-+SPBD.split('@')[1]<1500?(SPBD=null,''):boardHtml(f)+kdHtml(f)}${nzHtml(nzK(f.id))}${hsHtml(hsK(f.id))}${exHtml(f.id)}${trHtml(trK(f.id),false)}</div>`}<div class="pane" data-pane="flow" ${t==='flow'?'':'hidden'}>${flow(f)}</div><div class="pane" data-pane="era" ${t==='era'?'':'hidden'}>${(()=>{const tp=tripOf(f);return tp?tripCard(tp):''})()}${eraBox(f)}</div><div class="pane" data-pane="kako" ${t==='kako'?'':'hidden'}>${kakoHtml(f)}</div></div>`}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-fbt]');if(!b)return;e.stopImmediatePropagation();const k=b.dataset.fbt;fxTab={id:b.dataset.fbid,k};document.querySelectorAll('[data-fbt]').forEach(x=>x.setAttribute('aria-selected',x.dataset.fbt===k));document.querySelectorAll('[data-fbp]').forEach(p=>p.hidden=p.dataset.fbp!==k);const cq=b.closest('.card.qc');if(cq){const qc=cq.querySelector('.qcol');const y=b.parentElement.offsetTop-(qc?qc.offsetHeight:0)-4;if(cq.scrollTop>y)cq.scrollTop=y}});
 function setTab(k){S.cfg.tab=k;document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===k));document.querySelectorAll('[data-pane]').forEach(p=>p.hidden=p.dataset.pane!==k);try{localStorage.setItem('marugoe',JSON.stringify(S))}catch(e){}}
 // スワイプ：パネルの上は左右でタブ切替、フラッシュカードは右＝わかった・左＝もう一度
 let tx0=null,ty0=0;
@@ -2067,7 +2142,7 @@ else if(c.mode==='spot'){body=spotHtml(c)}
 else if(c.mode==='tf'){body=c.state==='done'?'':`<div class="two"><button class="b yes" data-tf="1">正</button><button class="b nope" data-tf="0">誤</button></div>`}
 else{body=c.state==='ask'?`<button class="btn" data-act="show">${c.why?'説明したら答えを見る':'思い出したら答えを見る'}</button>`:c.why?`<div class="reveal">${c.cz?causeHtml(c.f,c.cz):f0why(c.f)}</div>${c.state==='shown'?`<div class="two"><button class="b nope" data-rc="0">説明できなかった</button><button class="b yes" data-rc="1">説明できた</button></div>`:''}`:`<div class="reveal">${c.list?`<ul>${c.list.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:`<div class="ans" style="${c.ig?'font-size:15px;line-height:1.7':'font-size:19px;font-weight:700'}">${c.ig?'<span class="l mute" style="font-size:12px">答えの例</span><br>':''}${esc(c.ans)}</div>`}</div>${c.state==='shown'?`<div class="two"><button class="b nope" data-rc="0">${c.list?'抜けがあった':'言えなかった'}</button><button class="b yes" data-rc="1">${c.list?'全部言えた':'言えた'}</button></div>`:''}`}
 let fb='';if(c.state==='done'&&(c.mode!=='recall'||c.f||c.ig||c.tt)){const f=c.f;
-fb=`<div class="fb ${c.ok?'okk':'ngg'}" aria-live="polite">${c.mode==='spot'?'':`<b class="h">${c.ok?'○ 正解':'× 不正解'}</b>`}${c.mode==='tf'?`<div>この文は「${c.truth?'正':'誤'}」${c.swapF?`。「${esc(c.swapF.x)}」は ${esc(full(ancOf(c.swapF)))} のとき`:''}${c.altA&&!c.swapF?`。正しくは ${esc(full(ancOf(f)))}`:''}${c.kx&&c.kx[5]?'。'+esc(c.kx[5]):''}</div>`:''}${c.stm&&!c.ig?`<ul class="kql">${c.stm.map((s,i)=>`<li><b>${'あい'[i]}</b> <span class="${s.ok?'okb':'ngb'}">${s.ok?'正':'誤'}</span> ${esc(s.ex)}</li>`).join('')}</ul>`:''}
+if(c.mode==='spot')fb=`<div class="fb fx" aria-live="polite">${spotFx(c)}</div>`;else fb=`<div class="fb ${c.ok?'okk':'ngg'}" aria-live="polite">${c.mode==='spot'?'':`<b class="h">${c.ok?'○ 正解':'× 不正解'}</b>`}${c.mode==='tf'?`<div>この文は「${c.truth?'正':'誤'}」${c.swapF?`。「${esc(c.swapF.x)}」は ${esc(full(ancOf(c.swapF)))} のとき`:''}${c.altA&&!c.swapF?`。正しくは ${esc(full(ancOf(f)))}`:''}${c.kx&&c.kx[5]?'。'+esc(c.kx[5]):''}</div>`:''}${c.stm&&!c.ig?`<ul class="kql">${c.stm.map((s,i)=>`<li><b>${'あい'[i]}</b> <span class="${s.ok?'okb':'ngb'}">${s.ok?'正':'誤'}</span> ${esc(s.ex)}</li>`).join('')}</ul>`:''}
 ${c.mode==='spot'?spotFb(c):''}${c.mode==='order'?`<ol class="ord">${c.sol.map(g=>`<li><b>${esc(g.x)}</b>${c.gord?'':`<br><span class="mute">${esc(full(ancOf(g)))}・第${g.l}講</span>`}</li>`).join('')}</ol>`:''}
 ${c.note&&c.note.conf?`<div class="cf">混同：${esc(c.note.conf)}</div>`:''}
 ${c.tt?ttHtml(c.tt):''}${c.ig?igExplain(c):''}${f&&c.mode!=='order'&&!c.ig&&!c.tt?four(f,c.why?'naka':/^x/.test(c.id)?'kako':/^[we]/.test(c.id)?(S.cfg.tab||'era'):null):''}
