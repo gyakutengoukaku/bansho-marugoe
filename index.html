@@ -1626,7 +1626,7 @@ function spotFx(c){const f=c.f;SPBD=null;const tab=fxTab.id===c.id?fxTab.k:'kai'
  const foot=`<div class="fxfoot">${c.ok?`<button class="unsure" data-act="unsure" aria-pressed="${!!c.unsure}">${c.unsure?'怪しいに入れました（明日もう一度）・取り消す':'正解したけど怪しい → 復習に回す'}</button>`:''}${c.note?`<label class="fxcause">間違えた原因 ${causeSel(c.note)}</label>`:''}</div>`;
  const tabs=[['kai','解説'],['more','流れ・時代・過去問'],['ask','わからない言葉を聞く']];
  return `<div class="fxtabs" role="tablist">${tabs.map(([k,v])=>`<button role="tab" data-fbt="${k}" data-fbid="${esc(c.id)}" aria-selected="${tab===k}">${v}</button>`).join('')}</div>
- <div data-fbp="kai" ${tab==='kai'?'':'hidden'}>${ans}<div class="fxg"><div>${why}</div><div>${hon}${nyu}</div></div>${kon}${brd}${foot}</div>
+ <div data-fbp="kai" ${tab==='kai'?'':'hidden'}>${brd}${ans}<div class="fxg"><div>${why}</div><div>${hon}${nyu}</div></div>${kon}${foot}</div>
  <div data-fbp="more" ${tab==='more'?'':'hidden'}>${f?four(f,null,1):''}</div>
  <div data-fbp="ask" ${tab==='ask'?'':'hidden'}>${f?wqHtml(c):''}${f?'<button class="ask" data-act="askcard">この問題をAIに質問</button>':''}</div>`}
 // ---- 共通テストのひっかけの型（過去問14回分の、板書にかかわる誤文52文をAIが分類）----
@@ -2110,7 +2110,7 @@ function bqFx(c){const q=c.bq,T=c.trap&&TRAPS[c.trap],E=BE[q.l+'|'+q.k],tx=bkTx(
  const nin=E?fxSec('担い手・背景','AI補足',`<p>${gl(esc(E.b))}</p>`):'';
  const kq=E&&E.q&&E.q!=='－'?fxSec('共テではこう問われた','過去問14回分の分析',`<p>${esc(E.q)}</p>`):'';
  const brd=bkBoardFor(q);const b=brd?fxSec('板書（文化史）','ノートどおり・<mark class="nbh">黄色</mark>＝この問題',brd,'brd'):'';
- return `<div class="fb fx bqfx">${ans}<div class="fxg"><div>${kai}${BHF[q.l+'|'+q.k]?fxSec('流れの中で','AI整理・法則つき',bkFlowBox(q.l,q.k)):''}${tt}${nin}</div><div>${pol}${kq}</div></div>${b}${c.note?`<div class="fxfoot"><label class="fxcause">間違えた原因 ${causeSel(c.note)}</label></div>`:''}</div>`}
+ return `<div class="fb fx bqfx">${b}${ans}<div class="fxg"><div>${kai}${BHF[q.l+'|'+q.k]?fxSec('流れの中で','AI整理・法則つき',bkFlowBox(q.l,q.k)):''}${tt}${nin}</div><div>${pol}${kq}</div></div>${c.note?`<div class="fxfoot"><label class="fxcause">間違えた原因 ${causeSel(c.note)}</label></div>`:''}</div>`}
 function bqHtml(){const G=bkG;if(!G)return '';const top=`<div class="rqtop"><span><b>${G.tq?'テキスト語句の正誤チェック':'文化史 正誤チェック'}</b>（${esc(G.label)}）<span class="mute">　${Math.min(G.i+1,G.list.length)}/${G.list.length}　正解 ${G.ok}/${G.n}</span></span><button class="btn sub" data-act="bqend" style="margin-left:auto">やめる</button></div>`;
  const c=G.cur;if(!c)return `<section class="hero rqc bqc">${top}<p style="font-size:18px">おわり　${G.ok}/${G.n} 正解。間違えた問題は間違えノートに入れました。</p><button class="btn" data-act="${G.tq?'tqmis':'bqmis'}">間違えた問題をもう一度</button> ${G.tq&&G.mode!=='lec'?'':`<button class="btn sub" data-act="${G.tq?'tqgo':'bqgo'}">この講をもう一周</button>`}</section>`;
  const q=c.bq,dn=c.state==='done',st=bkSt(q.id);let act='';
@@ -2205,7 +2205,7 @@ function tqFx(c){const q=c.bq,T=c.trap&&TRAPS[c.trap],ty=TQT[q.t]||['',''];const
  const kat=fxSec('共テはこう聞く','過去問の分析（推定）',`<p><b>${esc(ty[0])}</b>：${esc(ty[1])}</p>${A?`<p class="mute">過去問：${esc(A[4])}</p>`:''}`);
  const tt=tr?fxSec('テキストでは','金谷テキストの要点',trHtml(tr,true)):'';
  const brd=BL[q.l]?fxSec('板書','ノートどおり・<mark class="nbh">黄色</mark>＝この語句の行',blBox(q.l,q.k,'fx'),'brd'):'';
- return `<div class="fb fx bqfx">${ans}<div class="fxg"><div>${kai}${kat}</div><div>${tt}</div></div>${brd}${c.note?`<div class="fxfoot"><label class="fxcause">間違えた原因 ${causeSel(c.note)}</label></div>`:''}</div>`}
+ return `<div class="fb fx bqfx">${brd}${ans}<div class="fxg"><div>${kai}${kat}</div><div>${tt}</div></div>${c.note?`<div class="fxfoot"><label class="fxcause">間違えた原因 ${causeSel(c.note)}</label></div>`:''}</div>`}
 const AIM='claude-opus-5-6';
 function aiKey(){try{return localStorage.getItem('marugoe_apikey')||''}catch(e){return ''}}
 async function aiReq(body){const k=aiKey();if(!k)throw {code:'nokey'};
