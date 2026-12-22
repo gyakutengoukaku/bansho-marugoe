@@ -2221,7 +2221,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-act="aikey
  if(t.dataset.act==='aikeydel'){localStorage.removeItem('marugoe_apikey');render();return}
  const v=(document.getElementById('aikey')||{}).value||'';if(v&&!/^•+$/.test(v)){localStorage.setItem('marugoe_apikey',v.trim());SAMPLE=undefined}render()},true);
 const NP={"u": [], "a": []};const NPR=['アメリカ・太平洋','西ヨーロッパ','東ヨーロッパ・ロシア','西アジア・アフリカ','南アジア・東南アジア','東アジア','日本'];
-let npU=1,npBlank=true,npQ=null,npSc={ok:0,n:0},npAll=false;
+let npU=1,npBlank=false,npQ=null,npSc={ok:0,n:0},npAll=false;
 NP.all=NP.a;NP.e=NP.a.filter(x=>x.k==='E');
 function npPlain(t){return t.replace(/\[([^\]]*)\]/g,'$1：').replace(/\{[①-⑨]([^}]*)\}/g,'$1')}
 function npFmt(t,hide){return esc(t).replace(/\[([^\]]*)\]/g,'<span class="npk">$1</span>').replace(/\{([①-⑨])([^}]*)\}/g,(m,n,a)=>hide?`<button class="npbl" data-npbl>（${n}<i>${a}</i>）</button>`:`<b class="npa">${a}</b>`)}
@@ -2232,10 +2232,11 @@ function npGrid(u,decs){const its=NP.all.filter(x=>x.u===u&&(!decs||decs.has(x.d
   for(let c=0;c<7;c++)h+=`<div class="npc ${c===6?'jp':''}" style="grid-row:${row};grid-column:${c+2}">${one.filter(x=>x.c[0]===c).map(npItem).join('')}</div>`;
   sp.forEach((x,i)=>{h+=`<div class="npc sp ${x.c[1]===6?'jp':''}" style="grid-row:${row+1+i};grid-column:${x.c[0]+2}/${x.c[1]+3}">${npItem(x)}</div>`});row+=n}
  return `<div class="npg"><div class="nph" style="grid-row:1;grid-column:1"></div>${NPR.map((r,i)=>`<div class="nph ${i===6?'jp':''}" style="grid-row:1;grid-column:${i+2}">${r}</div>`).join('')}${h}</div>`}
-function npItem(x){if(x.k==='N')return `<div class="npn">${npFmt(x.t,npBlank)}</div>`;if(x.k==='B')return `<div class="npband">${esc(x.t)}</div>`;return `<div class="npe ${x.in?'':'nk'}"><b>${esc(x.yl)}</b> ${npFmt(x.t,npBlank)}</div>`}
+function npFill(x){if(npBlank)return x.t;const A={};for(const e of NP.e)if(e.u===x.u)for(const m of e.t.matchAll(/\{([①-⑨])([^}]*)\}/g))A[m[1]]=m[2];return x.t.replace(/（([①-⑨])）/g,(z,n)=>A[n]?`{${n}${A[n]}}`:z)}
+function npItem(x){if(x.k==='N')return `<div class="npn">${npFmt(npFill(x),npBlank)}</div>`;if(x.k==='B')return `<div class="npband">${esc(x.t)}</div>`;return `<div class="npe ${x.in?'':'nk'}"><b>${esc(x.yl)}</b> ${npFmt(x.t,npBlank)}</div>`}
 function npEv(){return NP.e.filter(e=>e.y&&(npAll||e.u===npU))}
 function npShuf(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-function npNew(kind){const ev=npEv();const K=kind==='mix'?npShuf(['blk','seq','jp','wd','seq','jp'])[0]:kind;const mis=S.npm||{};
+function npNew(kind){const ev=npEv();const K=kind==='mix'?npShuf(['seq','jp','wd','seq','jp'])[0]:kind;const mis=S.npm||{};
  const pick=(L)=>{const W=L.filter(e=>mis[e.t]);const X=W.length&&Math.random()<.5?W:L;return X[Math.floor(Math.random()*X.length)]};
  if(K==='blk'){const B=ev.filter(e=>/\{/.test(e.t));if(!B.length)return null;const e=pick(B);const m=/\{([①-⑨])([^}]*)\}/.exec(e.t);const all=[...new Set(NP.e.flatMap(x=>[...x.t.matchAll(/\{[①-⑨]([^}]*)\}/g)].map(y=>y[1])))].filter(a=>a!==m[2]);const same=all.filter(a=>NP.e.some(x=>x.u===e.u&&x.t.includes('}')&&x.t.includes(a)));const op=npShuf([m[2],...npShuf(same.length>=3?same:all).slice(0,3)]);return {K,ev:[e],q:`空欄（${m[1]}）に入る語句は？`,body:npFmt(e.t.replace(/\{([①-⑨])([^}]*)\}/g,(z,n,a)=>a===m[2]?`{${n}${a}}`:a),true).replace(/<i>[^<]*<\/i>/g,''),sub:`${e.yl||'年の記載なし'}　${npReg(e.c)}`,op,ans:op.indexOf(m[2]),pick:-1}}
  if(K==='seq'){for(let tr=0;tr<300;tr++){const p=[];const pool=npShuf(ev.slice());const f=pick(ev);p.push(f);for(const e of pool){if(p.length>=3)break;if(p.some(q=>Math.abs(q.y-e.y)<2||npPlain(q.t)===npPlain(e.t)))continue;if(Math.max(...p.map(q=>q.y),e.y)-Math.min(...p.map(q=>q.y),e.y)>(npAll?30:22))continue;if(tr<200&&p.some(q=>q.c[0]===e.c[0]))continue;p.push(e)}if(p.length<3)continue;const R=['Ⅰ','Ⅱ','Ⅲ'];const perms=[[0,1,2],[0,2,1],[1,0,2],[1,2,0],[2,0,1],[2,1,0]];const order=[0,1,2].sort((a,b)=>p[a].y-p[b].y);return {K,ev:p,R,q:'次のⅠ〜Ⅲを、古いものから年代順に正しく並べたものを選べ。',op:perms.map(pp=>pp.map(j=>R[j]).join(' → ')),ans:perms.findIndex(q=>q.join()===order.join()),pick:-1}}return null}
@@ -2252,9 +2253,9 @@ function vNen(){if(!NP.u.length)return `<div class="wrap"><button class="x" data
  if(npQ)return `<div class="wrap rsw rsqz">${npQHtml()}</div>`;const U=NP.u.find(u=>u.n===npU)||NP.u[0];const nE=NP.e.filter(e=>e.u===U.n),nk=nE.filter(e=>!e.in).length,nm=Object.keys(S.npm||{}).length;
  return `<div class="wrap npw"><button class="x" data-backlecs="rs">← 講義</button><h1>歴史総合年表</h1><div class="chips">${NP.u.map(u=>`<button class="chip ${u.n===npU?'on':''}" data-npu="${u.n}">${u.n} ${esc(u.t)}</button>`).join('')}</div>
 <section class="steps"><h2 class="sth">この年表の進め方</h2>
-<div class="st1"><span class="stn">1</span><div><b>横に読む</b><small>同じ行（10年ごと）で、世界の動きと日本を見比べる。（ ）の空欄はタップで答えが出ます。</small></div><button class="osw" data-act="npblank" role="switch" aria-checked="${npBlank}"><span class="oswk"><i></i></span><span>空欄にする</span></button></div>
-<div class="st1"><span class="stn">2</span><div><b>年表で解く</b><small>空欄・年代整序・同じころの日本は？・同じころの世界は？をまぜて出します（毎回作り直し）。</small></div><span class="stbs"><button class="btn" data-npgo="mix">この年表</button><button class="btn sub" data-npgo="all">1〜3まぜる</button></span></div>
-<details class="stmore"><summary>形式をえらぶ${nm?`・間違えた出来事 ${nm}`:''}</summary><div class="stx">${[['blk','空欄'],['seq','年代整序'],['jp','同じころの日本は？'],['wd','同じころの世界は？']].map(([k,n])=>`<button class="btn sub" data-npgo="${k}">${n}</button>`).join('')}<small class="mute">間違えた出来事は、次から出やすくなります（正解すると減ります）。</small></div></details></section>
+<div class="st1"><span class="stn">1</span><div><b>横に読む</b><small>同じ行（10年ごと）で、世界の動きと日本を見比べる。テキストの空欄は答えを入れてあります（青い字）。</small></div></div>
+<div class="st1"><span class="stn">2</span><div><b>年表で解く</b><small>年代整序・同じころの日本は？・同じころの世界は？をまぜて出します（毎回作り直し）。</small></div><span class="stbs"><button class="btn" data-npgo="mix">この年表</button><button class="btn sub" data-npgo="all">1〜3まぜる</button></span></div>
+<details class="stmore"><summary>形式をえらぶ${nm?`・間違えた出来事 ${nm}`:''}</summary><div class="stx">${[['seq','年代整序'],['jp','同じころの日本は？'],['wd','同じころの世界は？']].map(([k,n])=>`<button class="btn sub" data-npgo="${k}">${n}</button>`).join('')}<small class="mute">間違えた出来事は、次から出やすくなります（正解すると減ります）。</small></div></details></section>
 <p class="mute">${esc(U.t)}（テキスト p.${esc(U.p)}）　出来事 ${nE.length}。<span class="npkey"></span> 色の線＝歴史総合テキストの本文・正誤チェックに語句が見つからなかった出来事 ${nk}（自動照合なので目安）。</p>
 ${npGrid(U.n)}
 <p class="mute" style="margin-top:12px">【東進教材の内容】東進テキスト「歴史総合年表」（スペシャルユニット）を文字に起こしたもの。ふきだしもテキストの文です。三角貿易は図を言葉にしました。年の記載がない出来事は年代整序などの問題には使っていません。</p></div>`}
