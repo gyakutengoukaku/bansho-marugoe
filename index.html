@@ -643,6 +643,7 @@ details.fxmore{margin-top:10px}details.fxmore>summary{cursor:pointer;padding:10p
 .teb{margin-top:10px;padding:10px 12px;border-radius:10px;background:light-dark(#f3f0fa,#1c1330);border:1px solid light-dark(#d9d0ef,#2a1d48)}.teh{font-weight:700;font-size:14px;margin-bottom:6px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}.tel{background:light-dark(#5b3fa0,#7a62b7);color:light-dark(#fff,#1a1a1a);border-radius:6px;padding:1px 8px;font-size:12px}details.ted{border-top:1px dashed light-dark(#d9d0ef,#2a1d48);padding:6px 0}details.ted:first-of-type{border-top:0}details.ted summary{cursor:pointer;font-size:15px}details.ted p{margin:6px 0 0;font-size:14.5px;line-height:1.7}.tee{color:light-dark(#555,#a2a2a2)}.tee .chip{margin-right:6px}
 td.nbcen,th.nbcen{font-weight:700;color:light-dark(#7a4a00,#f4c276);background:light-dark(#fff7e8,#402c05);white-space:nowrap;font-size:.92em}td.nbcen.same{color:light-dark(#c9b48a,#7b6840);font-weight:400}td.nbcen small{display:block;font-weight:400;font-size:.8em;color:light-dark(#8a6a30,#c4a772);white-space:normal}
 .term.qh{font-size:18px;color:light-dark(#666,#949494);font-weight:600}.term.qh small{display:block;font-size:12px;font-weight:400;color:light-dark(#999,#6b6b6b);margin-top:2px}
+details.altd{margin:8px 0 10px;background:light-dark(#fff,#1a1a1a);border:1px solid light-dark(#e3ddd0,#433c2c);border-radius:10px;padding:8px 12px}details.altd>summary{cursor:pointer;font-weight:700;font-size:15px}.alts{margin-top:8px}.alth{font-size:14px;color:light-dark(#555,#a2a2a2)}.alts ul{margin:4px 0 0;padding-left:1.2em}.alts li{margin:4px 0;font-size:14.5px;line-height:1.65}.alts li.used{background:light-dark(#fff4f2,#390d05);border-radius:6px;padding:2px 6px}.alts li .chip{margin-left:6px}.awk{display:inline-block;font-size:11px;font-weight:700;color:light-dark(#5b3fa0,#7a62b7);background:light-dark(#f0ebfa,#1d1136);border-radius:4px;padding:0 5px;margin-right:6px}
 </style>
 </head>
 <body>
@@ -1628,6 +1629,28 @@ function spotHtml(c){const f=c.f,hide=c.state==='ask'&&mixOn();const nh=(KQ.by[f
  else if(c.ph==='part'&&!dn)act=`${spotVerdict(c)}<div class="mute" style="font-size:13px">あなたが選んだ部分：「${esc(c.seg[c.pick].v)}」</div><button class="btn sub" data-spalt="1">選んだ部分も誤りのはず → 別解として正解にする</button><button class="btn" data-spalt="0">不正解として解説を見る</button>`;
  else act=spotVerdict(c);
  return `<div class="spbox">${tags}${dn?`<div class="term">${esc(mask(f.x))}</div>`:`<div class="term qh">第${f.l}講の正誤チェック<small>語句名は答えたあとに出ます</small></div>`}${spotSent(c)}${act}</div>`}
+// ---- ほかの選択肢はなぜ違う？（答えた後、タップで開く）----
+let ALTIX=null;
+function altIx(){if(ALTIX)return ALTIX;ALTIX={};const put=(k,src,plain)=>{k=String(k||'').replace(/^(逆|言|目|因|果|内|相|所)!/,'').trim();if(k.length<2)return;[k,k.replace(/（[^）]*）/g,'').trim()].forEach((kk,n)=>{if(kk.length<2||(n&&kk===k))return;(ALTIX[kk]=ALTIX[kk]||[]).push({src,plain})})};
+ const doP=(P,src,f)=>{const pl=P.map(p=>typeof p==='string'?p:p.k==='時'?(f&&tOf(f))||'':(p.o&&p.o[0])||'').join('');P.forEach(p=>{if(typeof p!=='string'&&p.o&&p.o[0])put(p.o[0],src,pl)})};
+ Object.entries(SG).forEach(([id,P])=>{if(Array.isArray(P))doP(P,'sg:'+id,byId[id])});Object.entries(SGX).forEach(([id,L])=>(L||[]).forEach(P=>{if(Array.isArray(P))doP(P,'sg:'+id,byId[id])}));
+ BQ.forEach(q=>doP(sgParse(q.s),'bk:'+q.id));TQ.forEach(q=>doP(sgParse(q.s),'tq:'+q.id));return ALTIX}
+function altWhy(a,x,c,self){const m=/^(逆|言|目|因|果|内|相|所)!(.*)$/.exec(a);const v=m?m[2]:a;const vn=v.replace(/（[^）]*）/g,'').trim();
+ const lab={逆:'向きが逆',言:'言い切りすぎ',目:'目的のすり替え',因:'原因のすり替え',果:'結果のすり替え'};
+ if(m&&lab[m[1]])return `<span class="awk">${lab[m[1]]}</span>正しくは「${esc(x.r)}」。`;
+ if(x.code==='時'){const f=c.f;let L=f?F.filter(g=>g.l===f.l&&g.id!==f.id&&tOf(g)===v).slice(0,3):[];if(f&&!L.length)L=F.filter(g=>g.id!==f.id&&tOf(g)===v&&Math.abs(g.l-f.l)<=2).slice(0,3);return L.length?`このころの板書は ${L.map(g=>`<b>${esc(g.x)}</b>`).join('・')}。この出来事は「${esc(x.r)}」。`:`この出来事の時期は「${esc(x.r)}」で、「${esc(v)}」ではない。`}
+ const cut=t=>t.length>90?t.slice(0,90)+'…':t;
+ if(vn.length>=2){const src=[];if(c.bq&&c.bq.x)src.push(c.bq.x);if(c.f){const t=exT(c.f.id),a2=exA(c.f.id);if(t)src.push(t);if(a2)src.push(a2);const k=trK(c.f.id);if(k&&k.p)src.push(k.p.join('。'))}
+  const hit=src.join('。').split(/[。／]/).map(t=>t.trim()).find(t=>t.length>4&&t.includes(vn));if(hit)return `<span class="awk">解説では</span>${gl(cut(hit))}。`}
+ const IX=altIx();const o=(IX[v]||IX[vn]||[]).find(e=>e.src!==self);if(o)return `<span class="awk">別の正しい文では</span>${gl(cut(o.plain))}`;
+ if(vn.length>=2){let best=null;for(const k in IX)for(const e of IX[k]){if(e.src===self||!e.plain.includes(vn))continue;if(!best||e.plain.length<best.plain.length)best=e}if(best)return `<span class="awk">別の正しい文では</span>${gl(cut(best.plain))}`}
+ glInit();const e=GLX[v]||GLX[vn];if(e&&e.c)return `<span class="awk">用語</span>${esc(e.c.d)}`;
+ const g=vn.length>=2&&F.find(g=>String(g.x).includes(vn)||String(g.r||'').includes(vn));if(g){const A=ancOf(g);return `<span class="awk">板書</span>第${g.l}講 ${A?esc(lab0(A)):''}：${esc(g.x)}`}
+ const kd={人:'人物のすり替え',作:'作品・用語のすり替え',内:'中身のすり替え',所:'場所のすり替え',相:'相手のすり替え',文:'時期・文化のすり替え',目:'目的のすり替え',因:'原因のすり替え',果:'結果のすり替え'}[x.code]||'すり替え';
+ return `<span class="awk">${kd}</span>この文の話題には当てはまらない。正しくは「${esc(x.r)}」。`}
+function lab0(A){try{return lab(A)}catch(e){return ''}}
+function altHtml(c,self){if(!c||!c.seg)return '';const S2=c.seg.map((x,i)=>({x,i})).filter(o=>o.x.alts&&o.x.alts.length);if(!S2.length)return '';
+ return `<details class="altd"><summary>ほかの選択肢はなぜ違う？<span class="mute">（タップで開く）</span></summary>${S2.map(({x,i})=>`<div class="alts"><div class="alth">「<b>${esc(x.r)}</b>」の部分（${esc(x.k||'')}）</div><ul>${x.alts.map(a=>{const v=a.replace(/^(逆|言|目|因|果|内|相|所)!/,'');const used=i===c.wrong&&x.v===v;return `<li${used?' class="used"':''}><b>${esc(v)}</b>${used?'<span class="chip hot">この問題の誤り</span>':''}<div>${altWhy(a,x,c,self)}</div></li>`}).join('')}</ul></div>`).join('')}<p class="mute" style="font-size:12px">説明は、この問題の解説・アプリの別の正誤文・用語集・板書から自動で引いたものです（AI作成の文をふくみます）。</p></details>`}
 let SPBD=null;function spotFb(c){SPBD=c.f?c.f.id+'@'+Date.now():null;const hk=c.f?hsK(c.f.id):null;return `${boardHtml(c.f)}${kdHtml(c.f)}${hk?`<div class="hsb mini"><div class="hsc"><span class="hsl">本質</span>${gl(hk.c)}</div><div class="hsu" style="margin-top:4px"><span class="fsl">こう解く</span>${gl(hk.u)}</div></div>`:''}${c.f?nzHtml(nzK(c.f.id),'fold'):''}<div class="mute" style="font-size:13px">正しい文：${spotPlain(c)}</div>${c.sg?'<div class="mute" style="font-size:12px;margin-top:2px">文は板書の語句ごとに書いたオリジナル（AI作成）。誤りは時期・人物だけでなく、内容・目的・結果・場所・相手にも入ります。</div>':''}`}
 let fxTab={id:null,k:'kai'};
 function fxSec(t,sub,body,cls){return body?`<section class="fxc${cls?' '+cls:''}"><h4><span>${t}</span>${sub?`<small>${sub}</small>`:''}</h4>${body}</section>`:''}
@@ -1645,7 +1668,7 @@ function spotFx(c){const f=c.f;SPBD=null;const tab=fxTab.id===c.id?fxTab.k:'kai'
  const foot=`<div class="fxfoot">${c.ok?`<button class="unsure" data-act="unsure" aria-pressed="${!!c.unsure}">${c.unsure?'怪しいに入れました（明日もう一度）・取り消す':'正解したけど怪しい → 復習に回す'}</button>`:''}${c.note?`<label class="fxcause">間違えた原因 ${causeSel(c.note)}</label>`:''}</div>`;
  const tabs=[['kai','解説'],['more','流れ・時代・過去問'],['ask','わからない言葉を聞く']];
  return `<div class="fxtabs" role="tablist">${tabs.map(([k,v])=>`<button role="tab" data-fbt="${k}" data-fbid="${esc(c.id)}" aria-selected="${tab===k}">${v}</button>`).join('')}</div>
- <div data-fbp="kai" ${tab==='kai'?'':'hidden'}>${ans}${brd}<div class="fxg"><div>${why}</div><div>${hon}${nyu}</div></div>${kon}${foot}</div>
+ <div data-fbp="kai" ${tab==='kai'?'':'hidden'}>${ans}${c.sg&&c.f?altHtml(c,'sg:'+c.f.id):''}${brd}<div class="fxg"><div>${why}</div><div>${hon}${nyu}</div></div>${kon}${foot}</div>
  <div data-fbp="more" ${tab==='more'?'':'hidden'}>${f?four(f,null,1):''}</div>
  <div data-fbp="ask" ${tab==='ask'?'':'hidden'}>${f?wqHtml(c):''}${f?'<button class="ask" data-act="askcard">この問題をAIに質問</button>':''}</div>`}
 // ---- 共通テストのひっかけの型（過去問14回分の、板書にかかわる誤文52文をAIが分類）----
@@ -2136,7 +2159,7 @@ function bqFx(c){const q=c.bq,T=c.trap&&TRAPS[c.trap],E=BE[q.l+'|'+q.k],tx=bkTx(
  const kq=E&&E.q&&E.q!=='－'?fxSec('共テではこう問われた','過去問14回分の分析',`<p>${esc(E.q)}</p>`):'';
  const brd=bkBoardFor(q);const b=brd?fxSec('板書（文化史）','ノートどおり・<mark class="nbh">黄色</mark>＝この問題',brd,'brd'):'';
  const fl=BHF[q.l+'|'+q.k]?fxSec('流れの中で','AI整理・法則つき',bkFlowBox(q.l,q.k)):'';const more=fl+tt+nin+pol+kq;
- return `<div class="fb fx bqfx">${ans}${b}${kgBox(E,q.k,spotPlain(c,1))}${kai}${more?`<details class="fxmore"><summary>もっとくわしく（テキスト・その頃の政治・共テ）</summary><div class="fxg"><div>${fl}${tt}${nin}</div><div>${pol}${kq}</div></div></details>`:''}${c.note?`<div class="fxfoot"><label class="fxcause">間違えた原因 ${causeSel(c.note)}</label></div>`:''}</div>`}
+ return `<div class="fb fx bqfx">${ans}${altHtml(c,'bk:'+q.id)}${b}${kgBox(E,q.k,spotPlain(c,1))}${kai}${more?`<details class="fxmore"><summary>もっとくわしく（テキスト・その頃の政治・共テ）</summary><div class="fxg"><div>${fl}${tt}${nin}</div><div>${pol}${kq}</div></div></details>`:''}${c.note?`<div class="fxfoot"><label class="fxcause">間違えた原因 ${causeSel(c.note)}</label></div>`:''}</div>`}
 function bqHtml(){const G=bkG;if(!G)return '';const top=`<div class="rqtop"><span><b>${G.tq?'テキスト語句の正誤チェック':'文化史 正誤チェック'}</b>（${esc(G.label)}）<span class="mute">　${Math.min(G.i+1,G.list.length)}/${G.list.length}　正解 ${G.ok}/${G.n}</span></span><button class="btn sub" data-act="bqend" style="margin-left:auto">やめる</button></div>`;
  const c=G.cur;if(!c)return `<section class="hero rqc bqc">${top}<p style="font-size:18px">おわり　${G.ok}/${G.n} 正解。間違えた問題は間違えノートに入れました。</p><button class="btn" data-act="${G.tq?'tqmis':'bqmis'}">間違えた問題をもう一度</button> ${G.tq&&G.mode!=='lec'?'':`<button class="btn sub" data-act="${G.tq?'tqgo':'bqgo'}">この講をもう一周</button>`}</section>`;
  const q=c.bq,dn=c.state==='done',st=bkSt(q.id);let act='';
@@ -2232,7 +2255,7 @@ function tqFx(c){const q=c.bq,T=c.trap&&TRAPS[c.trap],ty=TQT[q.t]||['',''];const
  const kat=fxSec('共テはこう聞く','過去問の分析（推定）',`<p><b>${esc(ty[0])}</b>：${esc(ty[1])}</p>${A?`<p class="mute">過去問：${esc(A[4])}</p>`:''}`);
  const tt=tr?fxSec('テキストでは','金谷テキストの要点',trHtml(tr,true)):'';
  const brd=BL[q.l]?fxSec('板書','ノートどおり・<mark class="nbh">黄色</mark>＝この語句の行',blBox(q.l,q.k,'fx'),'brd'):'';
- return `<div class="fb fx bqfx">${ans}${brd}<div class="fxg"><div>${kai}</div><div>${kat}</div></div>${tt?`<details class="fxmore"><summary>もっとくわしく（テキストでは）</summary>${tt}</details>`:''}${c.note?`<div class="fxfoot"><label class="fxcause">間違えた原因 ${causeSel(c.note)}</label></div>`:''}</div>`}
+ return `<div class="fb fx bqfx">${ans}${altHtml(c,'tq:'+q.id)}${brd}<div class="fxg"><div>${kai}</div><div>${kat}</div></div>${tt?`<details class="fxmore"><summary>もっとくわしく（テキストでは）</summary>${tt}</details>`:''}${c.note?`<div class="fxfoot"><label class="fxcause">間違えた原因 ${causeSel(c.note)}</label></div>`:''}</div>`}
 const AIM='claude-opus-5-6';
 function aiKey(){try{return localStorage.getItem('marugoe_apikey')||''}catch(e){return ''}}
 async function aiReq(body){const k=aiKey();if(!k)throw {code:'nokey'};
